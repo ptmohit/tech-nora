@@ -161,11 +161,11 @@ export function Footer() {
               </div>
               <div className="flex items-center space-x-2 group">
                 <Mail className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" />
-                <span className="text-muted-foreground">info@stemhub.edu</span>
+                <span className="text-muted-foreground">technora.education@gmail.com</span>
               </div>
               <div className="flex items-start space-x-2 group">
                 <MapPin className="w-4 h-4 text-primary mt-0.5 group-hover:scale-110 transition-transform" />
-                <span className="text-muted-foreground">123 Innovation Street, Tech City, TC 12345</span>
+                <span className="text-muted-foreground">TechNora,Sikandra, Agra, Bainpur Mustkil, Uttar Pradesh 282007</span>
               </div>
             </div>
 
