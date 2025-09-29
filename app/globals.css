@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color scheme for STEM education website with teal blue primary and bright orange secondary */
+  --background: #f7f9fa; /* Light Gray */
+  --foreground: #333333; /* Dark Gray */
+  --card: #ffffff; /* White for card backgrounds */
+  --card-foreground: #333333; /* Dark Gray for text in cards */
+  --popover: rgba(255, 255, 255, 0.95); /* Slightly transparent white */
+  --popover-foreground: #333333; /* Dark Gray for text in popovers */
+  --primary: #008080; /* Teal Blue for primary actions */
+  --primary-foreground: #ffffff; /* White text for primary buttons */
+  --secondary: #ff6b35; /* Bright Orange for secondary actions */
+  --secondary-foreground: #ffffff; /* White text for secondary buttons */
+  --muted: #e0e0e0; /* Light muted color for less emphasis */
+  --muted-foreground: #333333; /* Dark Gray for muted text */
+  --accent: #a7d3e0; /* Soft Blue for accents */
+  --accent-foreground: #333333; /* Dark Gray for text on accent backgrounds */
+  --destructive: #ff4b2b; /* Red for error states */
+  --destructive-foreground: #ffffff; /* White text for destructive buttons */
+  --border: #e0e0e0; /* Light Gray for borders */
+  --input: #ffffff; /* White for input fields */
+  --ring: rgba(0, 128, 128, 0.5); /* Teal Blue with transparency for focus rings */
+  --chart-1: #008080; /* Teal Blue for charts */
+  --chart-2: #ff6b35; /* Bright Orange for charts */
+  --chart-3: #a7d3e0; /* Soft Blue for charts */
+  --chart-4: #e0e0e0; /* Light Gray for charts */
+  --chart-5: #333333; /* Dark Gray for charts */
+  --radius: 0.5rem; /* Rounded corners */
+  --sidebar: #ffffff; /* White for sidebar */
+  --sidebar-foreground: #333333; /* Dark Gray for sidebar text */
+  --sidebar-primary: #008080; /* Teal Blue for primary sidebar elements */
+  --sidebar-primary-foreground: #ffffff; /* White text for sidebar primary elements */
+  --sidebar-accent: #ff6b35; /* Bright Orange for sidebar accents */
+  --sidebar-accent-foreground: #ffffff; /* White text for sidebar accent elements */
+  --sidebar-border: #e0e0e0; /* Light Gray for sidebar borders */
+  --sidebar-ring: rgba(0, 128, 128, 0.5); /* Teal Blue with transparency for sidebar focus */
+}
+
+.dark {
+  --background: #1a1a1a;
+  --foreground: #ffffff;
+  --card: #2a2a2a;
+  --card-foreground: #ffffff;
+  --popover: rgba(42, 42, 42, 0.95);
+  --popover-foreground: #ffffff;
+  --primary: #00a0a0;
+  --primary-foreground: #ffffff;
+  --secondary: #ff7b45;
+  --secondary-foreground: #ffffff;
+  --muted: #404040;
+  --muted-foreground: #cccccc;
+  --accent: #b7e3f0;
+  --accent-foreground: #1a1a1a;
+  --destructive: #ff5b3b;
+  --destructive-foreground: #ffffff;
+  --border: #404040;
+  --input: #2a2a2a;
+  --ring: rgba(0, 160, 160, 0.5);
+  --chart-1: #00a0a0;
+  --chart-2: #ff7b45;
+  --chart-3: #b7e3f0;
+  --chart-4: #404040;
+  --chart-5: #cccccc;
+  --sidebar: #2a2a2a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #00a0a0;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ff7b45;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #404040;
+  --sidebar-ring: rgba(0, 160, 160, 0.5);
+}
+
+@theme inline {
+  /* Updated fonts to use Poppins for headings and Inter for body text */
+  --font-sans: "Inter", var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: "Poppins", var(--font-geist-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+}
+
+/* Added custom utility classes for STEM website styling */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+  .gradient-primary {
+    background: linear-gradient(135deg, #008080 0%, #00a0a0 100%);
+  }
+  .gradient-secondary {
+    background: linear-gradient(135deg, #ff6b35 0%, #ff7b45 100%);
+  }
+  .hover-scale {
+    transition: transform 0.2s ease-in-out;
+  }
+  .hover-scale:hover {
+    transform: scale(1.05);
+  }
+  .shadow-soft {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+  .shadow-glow {
+    box-shadow: 0 0 20px rgba(0, 128, 128, 0.3);
+  }
+}
